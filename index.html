@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Valentine? 💕</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>My Valentina 💕</title>
     <style>
         * {
             margin: 0;
@@ -18,7 +20,8 @@
             align-items: center;
             background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
             font-family: 'Georgia', serif;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
         }
 
         .container {
@@ -166,6 +169,50 @@
             100% { transform: scale(3); opacity: 0; }
         }
 
+        /* Game hearts */
+        .game-heart {
+            position: absolute;
+            font-size: 35px;
+            cursor: pointer;
+            user-select: none;
+            animation: fall-down linear forwards;
+            transition: transform 0.1s;
+            z-index: 10;
+        }
+
+        .game-heart:hover {
+            transform: scale(1.3);
+        }
+
+        .game-heart.caught {
+            animation: heart-caught 0.3s ease-out forwards;
+        }
+
+        @keyframes fall-down {
+            0% { top: -50px; }
+            100% { top: 360px; }
+        }
+
+        @keyframes heart-caught {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(2); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        /* Kiss animation */
+        .flying-kiss {
+            position: fixed;
+            font-size: 30px;
+            animation: kiss-fly 1s ease-out forwards;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes kiss-fly {
+            0% { transform: scale(1) translateY(0); opacity: 1; }
+            100% { transform: scale(2) translateY(-100px); opacity: 0; }
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; transform: scale(0.8); }
             to { opacity: 1; transform: scale(1); }
@@ -252,6 +299,146 @@
             background: linear-gradient(135deg, #e74c3c, #c0392b);
             color: white;
         }
+
+        /* ===== MOBILE RESPONSIVE ===== */
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 10px;
+                overflow-x: hidden;
+            }
+
+            .container {
+                padding: 25px 20px;
+                margin: 10px;
+                max-width: 95%;
+                border-radius: 15px;
+            }
+
+            .heart {
+                font-size: 60px;
+            }
+
+            h1 {
+                font-size: 1.6rem !important;
+                margin: 15px 0;
+            }
+
+            h2 {
+                font-size: 1.2rem;
+            }
+
+            p {
+                font-size: 0.95rem !important;
+            }
+
+            button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+
+            .buttons {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .quiz-options {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .quiz-option {
+                padding: 12px 15px;
+                font-size: 0.95rem;
+            }
+
+            .success-message h1 {
+                font-size: 1.4rem !important;
+            }
+
+            .success-message .hearts {
+                font-size: 50px !important;
+            }
+
+            #gameZone {
+                height: 280px !important;
+            }
+
+            .game-heart {
+                font-size: 45px;
+            }
+
+            #scoreBoard {
+                font-size: 1.2rem !important;
+            }
+
+            .no-btn {
+                padding: 12px 25px;
+            }
+
+            #kissRain {
+                font-size: 30px !important;
+            }
+        }
+
+        @media screen and (max-width: 380px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 1.4rem !important;
+            }
+
+            .heart {
+                font-size: 50px;
+            }
+
+            button {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+
+            .quiz-option {
+                padding: 10px 12px;
+                font-size: 0.85rem;
+            }
+
+            .game-heart {
+                font-size: 40px;
+            }
+
+            #gameZone {
+                height: 250px !important;
+            }
+        }
+
+        /* Touch improvements for mobile */
+        .game-heart {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        button {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .quiz-option {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        /* Prevent text selection on game */
+        #gameZone {
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        /* Smooth scrolling for iOS */
+        html {
+            -webkit-overflow-scrolling: touch;
+        }
     </style>
 </head>
 <body>
@@ -314,13 +501,39 @@
             <button class="next-btn" id="nextBtn3" onclick="showSuccess()">Continue 💖</button>
         </div>
         
-        <!-- Success Message -->
+        <!-- Game Intro -->
+        <div class="quiz-section" id="gameIntro">
+            <div class="heart">🎮</div>
+            <h2>Bonus Round! 🎉</h2>
+            <p style="color: #666; margin-top: 10px;">Catch the falling hearts to collect kisses! 💋</p>
+            <p style="color: #999; margin-top: 5px; font-size: 0.9rem;">Collect 15 hearts to win!</p>
+            <button class="yes-btn" onclick="startGame()" style="margin-top: 20px;">Let's Play! 💕</button>
+        </div>
+
+        <!-- Game Area -->
+        <div class="quiz-section" id="gameArea" style="display: none; min-height: 400px; position: relative; overflow: hidden;">
+            <div id="scoreBoard" style="font-size: 1.5rem; color: #e74c3c; margin-bottom: 10px;">
+                💋 Kisses: <span id="score">0</span> / 15
+            </div>
+            <div id="gameZone" style="width: 100%; height: 350px; position: relative; border-radius: 15px; background: linear-gradient(to bottom, #ffe6e6, #fff0f5); overflow: hidden;">
+                <p style="position: absolute; bottom: 10px; width: 100%; text-align: center; color: #ccc; font-size: 0.9rem;">Click the hearts! 💕</p>
+            </div>
+        </div>
+
+        <!-- Final Success Message -->
         <div class="success-message" id="success">
-            <div class="hearts">💕💖💕</div>
-            <h1>Not bad... I guess I'll keep you! 😏💕</h1>
-            <p style="margin-top: 20px; color: #e74c3c; font-size: 1.1rem;">
+            <div class="hearts" style="font-size: 80px;">💋💕💋</div>
+            <h1 style="font-size: 1.8rem;">Not bad... I guess I'll keep you! 😏💕</h1>
+            <p style="margin-top: 10px; color: #e74c3c; font-size: 1.1rem;">
                 (Just kidding, you're stuck with me forever!)
             </p>
+            <div style="margin-top: 25px; padding-top: 20px; border-top: 2px dashed #ffc0cb;">
+                <h1 style="font-size: 2rem;">Happy Valentine's Day</h1>
+                <h1 style="font-size: 2.3rem; margin-top: 5px; color: #ff6b81;">DeepTeaaaa! 💕</h1>
+            </div>
+            <div id="kissRain" style="font-size: 40px; margin: 20px 0;">
+                💋💋💋💋💋
+            </div>
             <p style="margin-top: 15px; color: #666; font-size: 1rem;">
                 Thanks for all the memories, and here's to making a million more! 🥰
             </p>
@@ -475,8 +688,97 @@
             document.getElementById('quiz1').style.display = 'none';
             document.getElementById('quiz2').style.display = 'none';
             document.getElementById('quiz3').style.display = 'none';
-            document.getElementById('success').style.display = 'block';
-            celebrateFinale();
+            document.getElementById('gameIntro').style.display = 'block';
+        }
+
+        // ===== GAME LOGIC =====
+        let score = 0;
+        let gameInterval;
+        const targetScore = 15;
+
+        function startGame() {
+            document.getElementById('gameIntro').style.display = 'none';
+            document.getElementById('gameArea').style.display = 'block';
+            score = 0;
+            updateScore();
+            gameInterval = setInterval(spawnHeart, 800);
+        }
+
+        function spawnHeart() {
+            if (score >= targetScore) return;
+            
+            const gameZone = document.getElementById('gameZone');
+            const hearts = ['💕', '💖', '💗', '💓', '❤️', '💘', '💝', '😘', '🥰'];
+            
+            const heart = document.createElement('span');
+            heart.className = 'game-heart';
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = (10 + Math.random() * 80) + '%';
+            heart.style.animationDuration = (2 + Math.random() * 2) + 's';
+            
+            function catchHeart(e) {
+                e.preventDefault();
+                if (!heart.classList.contains('caught')) {
+                    heart.classList.add('caught');
+                    score++;
+                    updateScore();
+                    showKiss(heart);
+                    
+                    if (score >= targetScore) {
+                        winGame();
+                    }
+                    
+                    setTimeout(() => heart.remove(), 300);
+                }
+            }
+            
+            heart.onclick = catchHeart;
+            heart.ontouchstart = catchHeart;
+            
+            gameZone.appendChild(heart);
+            
+            // Remove heart if it falls through
+            setTimeout(() => {
+                if (heart.parentNode) heart.remove();
+            }, 4000);
+        }
+
+        function updateScore() {
+            document.getElementById('score').textContent = score;
+        }
+
+        function showKiss(element) {
+            const kiss = document.createElement('span');
+            kiss.className = 'flying-kiss';
+            kiss.textContent = '💋';
+            kiss.style.left = element.getBoundingClientRect().left + 'px';
+            kiss.style.top = element.getBoundingClientRect().top + 'px';
+            document.body.appendChild(kiss);
+            setTimeout(() => kiss.remove(), 1000);
+        }
+
+        function winGame() {
+            clearInterval(gameInterval);
+            setTimeout(() => {
+                document.getElementById('gameArea').style.display = 'none';
+                document.getElementById('success').style.display = 'block';
+                celebrateFinale();
+                startKissRain();
+            }, 500);
+        }
+
+        function startKissRain() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const kiss = document.createElement('span');
+                    kiss.className = 'floating-heart';
+                    kiss.textContent = '💋';
+                    kiss.style.left = Math.random() * 100 + '%';
+                    kiss.style.fontSize = (20 + Math.random() * 20) + 'px';
+                    kiss.style.animationDuration = (3 + Math.random() * 2) + 's';
+                    document.getElementById('floating-hearts').appendChild(kiss);
+                }, i * 100);
+            }
         }
         
         // Create floating hearts in background
